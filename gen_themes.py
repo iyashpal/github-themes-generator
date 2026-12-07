@@ -283,6 +283,15 @@ def ui_theme(name, display, dark):
     t = lambda c, bg, r=4.5, lbl='', alts=(): ensure(C.get(c, c), C.get(bg, bg), r, f'{name}:{lbl}', alts)
     sc = P['scale']
     filecolor = lambda c: over(alpha(sc[c][5], .22 if dark else .16), ins)
+    # FileColorLabels (plugin code) shows File Colors as the Project view label color instead of
+    # a row background: Primer's fg step of the same hue (3 dark, 5 light), AA on the tree and its selection
+    def filetext(c):
+        v = ensure(sc[c][3 if dark else 5], cv, 4.5, f'{name}:fileColorText.{c}')
+        return ensure(v, colors['selectionBackground'], 4.5, f'{name}:fileColorText.{c}')
+    # the same label on a VCS-ignored file: faded toward the tree background, like the ignored status
+    # color itself, but kept at 3:1 so the name stays legible
+    def fileignored(c):
+        return ensure(over(alpha(filetext(c), .6), cv), cv, 3, f'{name}:fileColorIgnoredText.{c}')
 
     ui = {
         '*': {
@@ -385,6 +394,10 @@ def ui_theme(name, display, dark):
         'FileColor.Gray': filecolor('gray'), 'FileColor.Blue': filecolor('blue'),
         'FileColor.Orange': filecolor('orange'), 'FileColor.Rose': filecolor('pink'),
         'FileColor.Violet': filecolor('purple'),
+        **{f'GitHubThemes.FileColor.{k}.{suffix}': fn(v) for suffix, fn in (
+            ('text', filetext), ('ignoredText', fileignored)) for k, v in (
+            ('Yellow', 'yellow'), ('Green', 'green'), ('Gray', 'gray'), ('Blue', 'blue'),
+            ('Orange', 'orange'), ('Rose', 'pink'), ('Violet', 'purple'))},
         'FormattedTextField.foreground': fg, 'FormattedTextField.background': 'background',
         'FormattedTextField.caretForeground': vc.get('editorCursor.foreground', P['accentFg']),
         'FormattedTextField.selectionForeground': sel_fg, 'FormattedTextField.selectionBackground': sel_bg,
