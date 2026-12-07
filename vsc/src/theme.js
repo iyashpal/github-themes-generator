@@ -353,6 +353,7 @@ function getTheme({ theme, name }) {
           "variable.other.enummember",
           "variable.language",
           "entity",
+          "entity.name.tag.wildcard",
         ],
         settings: {
           foreground: lightDark(scale.blue[6], scale.blue[2])
@@ -361,7 +362,6 @@ function getTheme({ theme, name }) {
       {
         scope: [
           "entity.name",
-          "meta.export.default",
           "meta.definition.variable"
         ],
         settings: {
@@ -376,14 +376,20 @@ function getTheme({ theme, name }) {
           "meta.tag.attributes",
           "entity.name.constant",
           "meta.object.member",
-          "meta.embedded.expression"
+          "meta.embedded.expression",
+          "support.constant.property-value.css",
+          "constant.other.color.rgb-value",
+          "support.constant.color",
         ],
         settings: {
           foreground: color.fg.default,
         },
       },
       {
-        "scope": "entity.name.function",
+        "scope": [
+          "entity.name.function",
+          "support.function",
+        ],
         "settings": {
           foreground: lightDark(scale.purple[5], scale.purple[2])
         }
@@ -691,6 +697,30 @@ function getTheme({ theme, name }) {
         scope: ["constant.other.reference.link", "string.other.link"],
         settings: {
           foreground: lightDark(scale.blue[8], scale.blue[1]),
+        },
+      },
+      {
+        scope: ["log.debug"],
+        settings: {
+          foreground: lightDark(scale.blue[6], scale.blue[2]),
+        },
+      },
+      {
+        scope: ["log.info"],
+        settings: {
+          foreground: color.fg.default,
+        },
+      },
+      {
+        scope: ["log.warning"],
+        settings: {
+          foreground: lightDark(scale.orange[6], scale.orange[2]),
+        },
+      },
+      {
+        scope: ["log.error"],
+        settings: {
+          foreground: lightDark(scale.red[7], scale.red[2]),
         },
       },
     ],

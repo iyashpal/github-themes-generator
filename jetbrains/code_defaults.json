@@ -1,13 +1,8 @@
 {
- "AIA.Elicitation.choice.focusedBorderColor": {
-  "light": "#3574f0",
-  "dark": "#548af7",
-  "class": "com/intellij/air/frontend/session/view/gui/ui/prompt/selection/AirSelectionStyleKt"
- },
  "AIA.Elicitation.choice.hoverBackground": {
   "light": "#ebecf0",
   "dark": "#2b2d30",
-  "class": "com/intellij/air/frontend/session/view/gui/ui/prompt/selection/AirSelectionStyleKt"
+  "class": "com/intellij/air/frontend/prompt/ui/AirSelectionStyleKt"
  },
  "AIA.Elicitation.choice.numberForeground": {
   "light": "#6c707e",
@@ -17,12 +12,12 @@
  "AIA.Elicitation.choice.selectedBackground": {
   "light": "#e8f0ff",
   "dark": "#182337",
-  "class": "com/intellij/air/frontend/session/view/gui/ui/prompt/selection/AirSelectionStyleKt"
+  "class": "com/intellij/air/frontend/prompt/ui/AirSelectionStyleKt"
  },
  "AIA.Elicitation.choice.selectedBorderColor": {
   "light": "#4682fa",
   "dark": "#548af7",
-  "class": "com/intellij/air/frontend/session/view/gui/ui/prompt/selection/AirSelectionStyleKt"
+  "class": "com/intellij/air/frontend/prompt/ui/AirSelectionStyleKt"
  },
  "AIA.Elicitation.choice.selectedNumberForeground": {
   "light": "#2f65ca",
@@ -88,6 +83,31 @@
   "light": "#f7f8f9",
   "dark": "#40434a",
   "class": "com/intellij/air/frontend/prompt/composer/actions/tooltip/AirPromptTooltipViewKt"
+ },
+ "Air.SessionIssue.inactiveForeground": {
+  "light": "#6c707e",
+  "dark": "#868a91",
+  "class": "com/intellij/air/frontend/session/toolwindow/ui/ThreadTreeIssuePresentationKt"
+ },
+ "Air.SessionIssue.mergedForeground": {
+  "light": "#8250df",
+  "dark": "#a98bf5",
+  "class": "com/intellij/air/frontend/session/toolwindow/ui/ThreadTreeIssuePresentationKt"
+ },
+ "Air.SessionIssue.passedForeground": {
+  "light": "#1a7f37",
+  "dark": "#5fb865",
+  "class": "com/intellij/air/frontend/session/toolwindow/ui/ThreadTreeIssuePresentationKt"
+ },
+ "Air.SessionIssue.waitingForeground": {
+  "light": "#9a6700",
+  "dark": "#d8a33b",
+  "class": "com/intellij/air/frontend/session/toolwindow/ui/ThreadTreeIssuePresentationKt"
+ },
+ "Air.SessionStatus.needsInputForeground": {
+  "light": "#2f5eb9",
+  "dark": "#d0dffe",
+  "class": "com/intellij/air/frontend/session/toolwindow/ui/ThreadTreeThreadLayoutKt"
  },
  "Air.Usage.barForeground": {
   "light": "#6c707e",
@@ -539,6 +559,11 @@
   "dark": "#65ca33",
   "class": "com/intellij/util/ui/JBUI$CurrentTheme$DragAndDrop"
  },
+ "Editor.SearchField.background": {
+  "light": "#f2f3f5",
+  "dark": "#2b2d30",
+  "class": "com/intellij/air/frontend/genui/swing/GenUiSwingMarkdownKt"
+ },
  "Editor.ToolTip.background": {
   "light": null,
   "dark": null,
@@ -855,9 +880,9 @@
   "class": "com/intellij/util/ui/JBUI$CurrentTheme$LicenseDialog"
  },
  "Link.activeForeground": {
-  "light": "#589df6",
-  "dark": "#589df6",
-  "class": "com/intellij/kubernetes/logs/KubernetesLogEntryKt"
+  "light": "#2470b3",
+  "dark": "#548af7",
+  "class": "com/intellij/air/frontend/session/actions/NewThreadMenuActionsKt"
  },
  "Link.secondaryForeground": {
   "light": "#779dbd",
@@ -1873,6 +1898,16 @@
   "light": null,
   "dark": null,
   "class": "com/intellij/ui/dsl/builder/components/ValidationTooltipKt"
+ },
+ "VersionControl.FileHistory.Commit.addedColor": {
+  "light": "#2f7d32",
+  "dark": "#5fb865",
+  "class": "com/intellij/air/frontend/genui/swing/FileDiffRenderer"
+ },
+ "VersionControl.FileHistory.Commit.removedColor": {
+  "light": "#c62828",
+  "dark": "#e06c6c",
+  "class": "com/intellij/air/frontend/genui/swing/FileDiffRenderer"
  },
  "VersionControl.FileHistory.Commit.selectedBranchBackground": {
   "light": "#fffee4",
