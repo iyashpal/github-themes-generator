@@ -2,7 +2,7 @@
 """Pull the latest GitHub VS Code theme release and regenerate the IntelliJ themes.
 
     python3 update.py            # fetch latest release, rebuild, audit, show what would change
-    python3 update.py --apply    # ...and copy the result into resources/theme/
+    python3 update.py --apply    # ...and copy the result into src/main/resources/theme/
     python3 update.py --tag v6.3.5   # use a specific release instead of the latest
 
 Steps: download the release tarball into a fresh temp dir, copy its src/ into vsc/src,
@@ -14,7 +14,7 @@ import argparse, filecmp, json, os, re, shutil, subprocess, sys, tarfile, tempfi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VSC = os.path.join(HERE, 'vsc')
-RESOURCES = os.path.normpath(os.path.join(HERE, '..', '..', 'resources', 'theme'))
+RESOURCES = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'theme'))
 REPO = 'primer/github-vscode-theme'
 UA = {'User-Agent': 'intellij-github-themes-generator', 'Accept': 'application/vnd.github+json'}
 
@@ -179,15 +179,15 @@ def main():
         subprocess.run([sys.executable, os.path.join(HERE, 'gen_themes.py'), out], check=True, stdout=subprocess.DEVNULL)
         audit = subprocess.run([sys.executable, os.path.join(HERE, 'audit2.py'), out], cwd=HERE, capture_output=True, text=True)
         print(audit.stdout.strip())
-        if 'ALL CHECKS PASS' not in audit.stdout: die('audit failed; resources/theme left untouched')
+        if 'ALL CHECKS PASS' not in audit.stdout: die('audit failed; src/main/resources/theme left untouched')
         cmp = filecmp.dircmp(out, RESOURCES)
         changed = cmp.diff_files + [f'scheme/{f}' for f in filecmp.dircmp(os.path.join(out, 'scheme'), os.path.join(RESOURCES, 'scheme')).diff_files]
-        print(f'changed files vs resources/theme: {len(changed)}' + (''.join(f'\n  {c}' for c in changed)))
+        print(f'changed files vs src/main/resources/theme: {len(changed)}' + (''.join(f'\n  {c}' for c in changed)))
         if args.apply and changed:
             for c in changed: shutil.copy(os.path.join(out, c), os.path.join(RESOURCES, c))
-            print('applied to resources/theme/ (rebuild the jar before releasing)')
+            print('applied to src/main/resources/theme/ (rebuild the plugin before releasing)')
         elif changed:
-            print('run with --apply to copy them into resources/theme/')
+            print('run with --apply to copy them into src/main/resources/theme/')
     finally:
         shutil.rmtree(out, ignore_errors=True)
 

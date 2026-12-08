@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a preview image of every theme.
 
-Reads each generated `resources/theme/<variant>.theme.json` and its editor
+Reads each generated `src/main/resources/theme/<variant>.theme.json` and its editor
 scheme, draws an Islands-style IDE window (main toolbar, stripes, Project
 tool window, editor with a Kotlin sample and a completion popup, status bar)
 as HTML using only those colors, and screenshots it with headless Chrome.
@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
-THEMES = os.path.join(ROOT, 'resources', 'theme')
+THEMES = os.path.join(ROOT, 'src', 'main', 'resources', 'theme')
 CHROME = os.environ.get(
     'CHROME', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 
@@ -47,7 +47,7 @@ class Theme:
         self.uimap = t['ui']
         self.star = t['ui'].get('*', {})
         self.icons = t.get('icons', {}).get('ColorPalette', {})
-        scheme = ET.parse(os.path.join(ROOT, 'resources', t['editorScheme'].lstrip('/')))
+        scheme = ET.parse(os.path.join(ROOT, 'src', 'main', 'resources', t['editorScheme'].lstrip('/')))
         self.scolors = {o.get('name'): o.get('value')
                         for o in scheme.getroot().find('colors')}
         self.attrs = {}
@@ -435,7 +435,7 @@ BANNER_STACK = [('dark-dimmed', 1089, 160, 396), ('dark', 949, 333, 504),
 
 
 def banner_page(previews):
-    with open(os.path.join(ROOT, 'resources', 'META-INF', 'pluginIcon.svg')) as f:
+    with open(os.path.join(ROOT, 'src', 'main', 'resources', 'META-INF', 'pluginIcon.svg')) as f:
         icon = f.read()
     wins = ''.join(
         f'<img class="w" src="file://{os.path.join(previews, v + ".png")}" '

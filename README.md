@@ -2,7 +2,7 @@
 
 Builds the [GitHub Themes](https://plugins.jetbrains.com/plugin/20810-github-themes) JetBrains plugin's
 11 UI themes and editor color schemes from GitHub's VS Code theme. It is checked out as a submodule at
-`examples/generator/` of the plugin repo, and `update.py --apply` writes into that repo's `resources/theme/`.
+`examples/generator/` of the plugin repo, and `update.py --apply` writes into that repo's `src/main/resources/theme/`.
 
 `node_modules/`, `__pycache__/`, `parity/.cache/` and `out/` are rebuilt and not tracked; after cloning,
 run `npm install --ignore-scripts` in `vsc/` and `parity/` before regenerating.
@@ -15,7 +15,7 @@ Regenerates all 11 UI themes + editor schemes from GitHub's VS Code theme source
 ## Pull the latest upstream release
 
     python3 update.py              # fetch latest primer/github-vscode-theme release, rebuild, audit, list changes
-    python3 update.py --apply      # ...and copy changed files into resources/theme/
+    python3 update.py --apply      # ...and copy changed files into src/main/resources/theme/
     python3 update.py --tag v6.3.5 # use a specific release
 
 `update.py` first copies the JetBrains parent-theme chain (Darcula, IntelliJ, expUI, Islands) from
@@ -24,14 +24,14 @@ It then downloads the release tarball to a temp dir, replaces `vsc/src` with its
 re-applies the tritanopia patch, pins `@primer/primitives` to the release's exact version,
 rebuilds `vsc/vscode.json`, and stops if the patch changed any upstream variant (it builds the
 unpatched release too and compares). Then it runs `gen_themes.py` + `audit2.py`; nothing is
-copied into `resources/theme/` unless the audit passes and `--apply` is given.
+copied into `src/main/resources/theme/` unless the audit passes and `--apply` is given.
 The pulled version is recorded in `vsc/UPSTREAM.json` and written into each scheme's metaInfo.
 
 ## Regenerate without pulling
 
     cd vsc && npm install --ignore-scripts && node gen.js && cd ..   # -> vsc/vscode.json
     python3 gen_themes.py out && python3 audit2.py out
-    cp out/*.theme.json ../../resources/theme/ && cp out/scheme/*.xml ../../resources/theme/scheme/
+    cp out/*.theme.json ../../src/main/resources/theme/ && cp out/scheme/*.xml ../../src/main/resources/theme/scheme/
 
 ## Preview images
 
@@ -41,7 +41,7 @@ The pulled version is recorded in `vsc/UPSTREAM.json` and written into each sche
     python3 preview.py --slides   # animated ../../public/images/themes.png: banner, then all 11
 
 Draws an Islands-style IDE window (toolbar, stripes, Project tree, Kotlin editor with a completion
-popup, status bar) from the generated `resources/theme/*.theme.json` and schemes, and screenshots it
+popup, status bar) from the generated `src/main/resources/theme/*.theme.json` and schemes, and screenshots it
 at 2560x1600 with headless Chrome (`CHROME` overrides the path). It's a mockup, not an IDE screenshot.
 Missing keys are drawn magenta and make it exit non-zero.
 `--slides` joins the banner (rendered at the previews' 2560x1600) and the previews into a looping
